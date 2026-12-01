@@ -474,16 +474,9 @@
                                 <label for="jabatan" class="block text-xs font-black uppercase tracking-wider text-brand-navy mb-2">
                                     Jabatan di Sekolah
                                 </label>
-                                <select id="jabatan" name="jabatan"
-                                    class="w-full px-4 py-3.5 rounded-2xl bg-gray-50 border border-gray-200 text-brand-navy text-sm font-medium focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-orange/20 focus:border-brand-orange transition">
-                                    <option value="Wakasek Kesiswaan">Wakasek Kesiswaan</option>
-                                    <option value="Kepala Sekolah">Kepala Sekolah</option>
-                                    <option value="Wakasek Kurikulum">Wakasek Kurikulum</option>
-                                    <option value="Koordinator Ekstrakurikuler">Koordinator Ekstrakurikuler</option>
-                                    <option value="Guru IT / Komputer">Guru IT / Komputer</option>
-                                    <option value="Komite Sekolah / Yayasan">Komite Sekolah / Yayasan</option>
-                                    <option value="Lainnya">Lainnya</option>
-                                </select>
+                                <input type="text" id="jabatan" name="jabatan"
+                                    placeholder="Contoh: Kepala Sekolah, Wakasek Kesiswaan, Guru IT"
+                                    class="w-full px-4 py-3.5 rounded-2xl bg-gray-50 border border-gray-200 text-brand-navy text-sm font-medium focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-orange/20 focus:border-brand-orange transition" />
                             </div>
                         </div>
 
@@ -505,20 +498,6 @@
                                     placeholder="Contoh: Jakarta Selatan, Surabaya, Bandung"
                                     class="w-full px-4 py-3.5 rounded-2xl bg-gray-50 border border-gray-200 text-brand-navy text-sm font-medium focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-orange/20 focus:border-brand-orange transition" />
                             </div>
-                        </div>
-
-                        <div>
-                            <label for="estimasi_siswa" class="block text-xs font-black uppercase tracking-wider text-brand-navy mb-2">
-                                Estimasi Jumlah Siswa yang Berminat
-                            </label>
-                            <select id="estimasi_siswa" name="estimasi_siswa"
-                                class="w-full px-4 py-3.5 rounded-2xl bg-gray-50 border border-gray-200 text-brand-navy text-sm font-medium focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-orange/20 focus:border-brand-orange transition">
-                                <option value="10 - 20 Siswa (1 Kelas)">10 - 20 Siswa (1 Kelas)</option>
-                                <option value="21 - 40 Siswa (2 Kelas)">21 - 40 Siswa (2 Kelas)</option>
-                                <option value="41 - 80 Siswa (3-4 Kelas)">41 - 80 Siswa (3-4 Kelas)</option>
-                                <option value="Lebih dari 80 Siswa">Lebih dari 80 Siswa</option>
-                                <option value="Belum dipastikan (Ingin Sosialisasi Dahulu)">Belum dipastikan (Ingin Sosialisasi Dahulu)</option>
-                            </select>
                         </div>
                     </div>
 
@@ -851,10 +830,10 @@
             let message = '';
             if (type === 'sekolah') {
                 const pic = document.getElementById('nama_pic').value.trim() || '-';
-                const jabatan = document.getElementById('jabatan').value;
+                const jabatanEl = document.getElementById('jabatan');
+                const jabatan = jabatanEl ? jabatanEl.value.trim() || '-' : '-';
                 const sekolah = document.getElementById('nama_sekolah').value.trim() || '-';
                 const kota = document.getElementById('kota').value.trim() || '-';
-                const estimasi = document.getElementById('estimasi_siswa').value;
 
                 message = `Halo Tim Kemitraan Rakit AI,%0A%0ASaya ingin mendaftarkan sekolah kami untuk program Ekstrakurikuler Coding & AI:%0A%0A` +
                     `*Data Sekolah:*%0A` +
@@ -864,7 +843,6 @@
                     `• Kota: ${encodeURIComponent(kota)}%0A` +
                     `• WhatsApp: 0${encodeURIComponent(waNum)}%0A` +
                     `• Program yang diminati: ${encodeURIComponent(program)}%0A` +
-                    `• Estimasi Siswa: ${encodeURIComponent(estimasi)}%0A` +
                     (catatan ? `• Catatan: ${encodeURIComponent(catatan)}%0A%0A` : `%0A`) +
                     `Mohon informasi lebih lanjut mengenai proposal dan jadwal demo gratis. Terima kasih!`;
             } else {

@@ -1281,6 +1281,281 @@
         </div>
     </section>
 
+    <!-- ================= SECTION: GALERI DOKUMENTASI & AKTIVITAS KELAS ================= -->
+    <section class="relative w-full py-20 md:py-28 bg-white overflow-hidden border-t border-gray-100" id="galeri">
+        <!-- Dekorasi Latar Belakang -->
+        <div class="absolute top-1/4 left-0 w-80 h-80 bg-orange-100/30 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+        <div class="absolute bottom-10 right-0 w-96 h-96 bg-blue-50/40 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- Header Section -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div class="max-w-2xl">
+                    <span class="text-[11px] sm:text-xs font-black uppercase tracking-widest text-brand-orange bg-orange-50 border border-orange-100 px-4 py-1.5 rounded-full inline-block mb-3">
+                        DOKUMENTASI & AKTIVITAS
+                    </span>
+                    <h2 class="text-3xl md:text-5xl font-black text-brand-navy leading-tight tracking-tight">
+                        Keseruan Belajar <span class="text-brand-orange">Coding & AI</span> di Kelas
+                    </h2>
+                    <p class="text-sm md:text-base text-gray-500 font-medium mt-3 leading-relaxed">
+                        Intip keceriaan dan antusiasme para siswa saat mengeksplorasi teknologi, merakit robotik, membuat game 3D, hingga memamerkan karya digital buatan mereka.
+                    </p>
+                </div>
+
+                <!-- Tombol Navigasi Manual Slider -->
+                <div class="flex items-center gap-3 self-start md:self-auto">
+                    <button type="button" id="gallery-prev" aria-label="Geser ke kiri"
+                        class="w-12 h-12 rounded-full border-2 border-gray-200 hover:border-brand-orange hover:bg-orange-50 hover:text-brand-orange text-brand-navy flex items-center justify-center transition-all active:scale-90 shadow-sm cursor-pointer">
+                        <svg class="w-5 h-5 stroke-current stroke-[2.5]" fill="none" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                        </svg>
+                    </button>
+                    <button type="button" id="gallery-next" aria-label="Geser ke kanan"
+                        class="w-12 h-12 rounded-full bg-brand-orange hover:bg-brand-orangeHover text-white flex items-center justify-center transition-all active:scale-90 shadow-md shadow-orange-500/30 cursor-pointer">
+                        <svg class="w-5 h-5 stroke-current stroke-[2.5]" fill="none" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Carousel Slider Track (10 Cards) -->
+            <div id="gallery-track"
+                class="flex gap-6 overflow-x-auto snap-x snap-mandatory hide-scrollbar pb-6 pt-2 -mx-4 px-4 sm:mx-0 sm:px-0 scroll-smooth">
+                
+                <!-- Card 1 -->
+                <div class="gallery-card snap-start flex-shrink-0 w-[290px] sm:w-[330px] md:w-[360px] bg-white rounded-[28px] border border-gray-100 shadow-[0_10px_25px_-5px_rgba(26,43,73,0.06)] hover:shadow-xl transition-all duration-300 hover:-translate-y-2 flex flex-col overflow-hidden group">
+                    <div class="relative h-48 sm:h-52 w-full overflow-hidden bg-blue-50">
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80"
+                            alt="Eksplorasi Coding & Logika Blok"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy" />
+                        <span class="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-sm text-[#2B7FFF] font-black text-[11px] px-3.5 py-1 rounded-full shadow-sm">
+                            💻 Coding Visual
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <span class="text-[11px] font-black uppercase tracking-wider text-gray-400 mb-1">Scratch & Blockly</span>
+                        <h3 class="text-lg sm:text-xl font-black text-brand-navy mb-2 group-hover:text-brand-orange transition-colors">
+                            Eksplorasi Coding & Logika Blok
+                        </h3>
+                        <p class="text-xs sm:text-sm text-gray-500 font-medium leading-relaxed">
+                            Siswa belajar menyusun blok kode visual dan animasi interaktif pertama mereka dengan penuh keceriaan.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="gallery-card snap-start flex-shrink-0 w-[290px] sm:w-[330px] md:w-[360px] bg-white rounded-[28px] border border-gray-100 shadow-[0_10px_25px_-5px_rgba(26,43,73,0.06)] hover:shadow-xl transition-all duration-300 hover:-translate-y-2 flex flex-col overflow-hidden group">
+                    <div class="relative h-48 sm:h-52 w-full overflow-hidden bg-orange-50">
+                        <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80"
+                            alt="Praktik Perakitan Robotik Cerdas"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy" />
+                        <span class="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-sm text-brand-orange font-black text-[11px] px-3.5 py-1 rounded-full shadow-sm">
+                            🤖 Robotik & Sensor
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <span class="text-[11px] font-black uppercase tracking-wider text-gray-400 mb-1">Hands-on STEM</span>
+                        <h3 class="text-lg sm:text-xl font-black text-brand-navy mb-2 group-hover:text-brand-orange transition-colors">
+                            Praktik Perakitan Robotik Cerdas
+                        </h3>
+                        <p class="text-xs sm:text-sm text-gray-500 font-medium leading-relaxed">
+                            Merakit mikrokontroler, menghubungkan sensor jarak, dan memprogram robot bergerak secara mandiri.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="gallery-card snap-start flex-shrink-0 w-[290px] sm:w-[330px] md:w-[360px] bg-white rounded-[28px] border border-gray-100 shadow-[0_10px_25px_-5px_rgba(26,43,73,0.06)] hover:shadow-xl transition-all duration-300 hover:-translate-y-2 flex flex-col overflow-hidden group">
+                    <div class="relative h-48 sm:h-52 w-full overflow-hidden bg-purple-50">
+                        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80"
+                            alt="Merancang Dunia Game 3D Roblox"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy" />
+                        <span class="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-sm text-[#8B5CF6] font-black text-[11px] px-3.5 py-1 rounded-full shadow-sm">
+                            🎮 Game Development
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <span class="text-[11px] font-black uppercase tracking-wider text-gray-400 mb-1">Roblox Studio & 3D</span>
+                        <h3 class="text-lg sm:text-xl font-black text-brand-navy mb-2 group-hover:text-brand-orange transition-colors">
+                            Merancang Dunia Game 3D
+                        </h3>
+                        <p class="text-xs sm:text-sm text-gray-500 font-medium leading-relaxed">
+                            Mengubah hobi main game menjadi pencipta game dengan mendesain rintangan 3D dan skrip logika interaktif.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="gallery-card snap-start flex-shrink-0 w-[290px] sm:w-[330px] md:w-[360px] bg-white rounded-[28px] border border-gray-100 shadow-[0_10px_25px_-5px_rgba(26,43,73,0.06)] hover:shadow-xl transition-all duration-300 hover:-translate-y-2 flex flex-col overflow-hidden group">
+                    <div class="relative h-48 sm:h-52 w-full overflow-hidden bg-emerald-50">
+                        <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80"
+                            alt="Eksplorasi & Prompting AI Kreatif"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy" />
+                        <span class="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-sm text-brand-green font-black text-[11px] px-3.5 py-1 rounded-full shadow-sm">
+                            ✨ Artificial Intelligence
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <span class="text-[11px] font-black uppercase tracking-wider text-gray-400 mb-1">Machine Learning for Kids</span>
+                        <h3 class="text-lg sm:text-xl font-black text-brand-navy mb-2 group-hover:text-brand-orange transition-colors">
+                            Eksplorasi AI & Deteksi Cerdas
+                        </h3>
+                        <p class="text-xs sm:text-sm text-gray-500 font-medium leading-relaxed">
+                            Memahami logika kecerdasan buatan melalui eksperimen pengenalan gambar, suara, dan prompting kreatif.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="gallery-card snap-start flex-shrink-0 w-[290px] sm:w-[330px] md:w-[360px] bg-white rounded-[28px] border border-gray-100 shadow-[0_10px_25px_-5px_rgba(26,43,73,0.06)] hover:shadow-xl transition-all duration-300 hover:-translate-y-2 flex flex-col overflow-hidden group">
+                    <div class="relative h-48 sm:h-52 w-full overflow-hidden bg-amber-50">
+                        <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80"
+                            alt="Showcase Day & Presentasi Proyek"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy" />
+                        <span class="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-sm text-amber-600 font-black text-[11px] px-3.5 py-1 rounded-full shadow-sm">
+                            🎤 Presentasi Karya
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <span class="text-[11px] font-black uppercase tracking-wider text-gray-400 mb-1">Public Speaking</span>
+                        <h3 class="text-lg sm:text-xl font-black text-brand-navy mb-2 group-hover:text-brand-orange transition-colors">
+                            Showcase Day & Presentasi Karya
+                        </h3>
+                        <p class="text-xs sm:text-sm text-gray-500 font-medium leading-relaxed">
+                            Membangun kepercayaan diri anak saat mempresentasikan ide dan hasil proyek game mereka di depan kelas.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="gallery-card snap-start flex-shrink-0 w-[290px] sm:w-[330px] md:w-[360px] bg-white rounded-[28px] border border-gray-100 shadow-[0_10px_25px_-5px_rgba(26,43,73,0.06)] hover:shadow-xl transition-all duration-300 hover:-translate-y-2 flex flex-col overflow-hidden group">
+                    <div class="relative h-48 sm:h-52 w-full overflow-hidden bg-blue-50">
+                        <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80"
+                            alt="Coding Teks Python untuk Remaja"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy" />
+                        <span class="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-sm text-blue-600 font-black text-[11px] px-3.5 py-1 rounded-full shadow-sm">
+                            🐍 Python Programming
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <span class="text-[11px] font-black uppercase tracking-wider text-gray-400 mb-1">Text-based Coding</span>
+                        <h3 class="text-lg sm:text-xl font-black text-brand-navy mb-2 group-hover:text-brand-orange transition-colors">
+                            Pemrograman Python Remaja
+                        </h3>
+                        <p class="text-xs sm:text-sm text-gray-500 font-medium leading-relaxed">
+                            Transisi bertahap ke sintaks kode industri profesional untuk memecahkan masalah komputasi dan otomasi.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 7 -->
+                <div class="gallery-card snap-start flex-shrink-0 w-[290px] sm:w-[330px] md:w-[360px] bg-white rounded-[28px] border border-gray-100 shadow-[0_10px_25px_-5px_rgba(26,43,73,0.06)] hover:shadow-xl transition-all duration-300 hover:-translate-y-2 flex flex-col overflow-hidden group">
+                    <div class="relative h-48 sm:h-52 w-full overflow-hidden bg-cyan-50">
+                        <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80"
+                            alt="Kreativitas Web Design (HTML & CSS)"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy" />
+                        <span class="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-sm text-cyan-700 font-black text-[11px] px-3.5 py-1 rounded-full shadow-sm">
+                            🌐 Web Design
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <span class="text-[11px] font-black uppercase tracking-wider text-gray-400 mb-1">HTML, CSS & Portofolio</span>
+                        <h3 class="text-lg sm:text-xl font-black text-brand-navy mb-2 group-hover:text-brand-orange transition-colors">
+                            Merancang Website Pribadi
+                        </h3>
+                        <p class="text-xs sm:text-sm text-gray-500 font-medium leading-relaxed">
+                            Mendesain tata letak visual website interaktif yang responsif untuk memajang karya dan biodata siswa.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 8 -->
+                <div class="gallery-card snap-start flex-shrink-0 w-[290px] sm:w-[330px] md:w-[360px] bg-white rounded-[28px] border border-gray-100 shadow-[0_10px_25px_-5px_rgba(26,43,73,0.06)] hover:shadow-xl transition-all duration-300 hover:-translate-y-2 flex flex-col overflow-hidden group">
+                    <div class="relative h-48 sm:h-52 w-full overflow-hidden bg-rose-50">
+                        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80"
+                            alt="Problem Solving & Kolaborasi Tim"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy" />
+                        <span class="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-sm text-rose-600 font-black text-[11px] px-3.5 py-1 rounded-full shadow-sm">
+                            👥 Kolaborasi Tim
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <span class="text-[11px] font-black uppercase tracking-wider text-gray-400 mb-1">Problem Solving</span>
+                        <h3 class="text-lg sm:text-xl font-black text-brand-navy mb-2 group-hover:text-brand-orange transition-colors">
+                            Kerja Sama & Memecahkan Bug
+                        </h3>
+                        <p class="text-xs sm:text-sm text-gray-500 font-medium leading-relaxed">
+                            Membiasakan anak berdiskusi, saling memberi masukan, dan pantang menyerah saat menemukan kendala error.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 9 -->
+                <div class="gallery-card snap-start flex-shrink-0 w-[290px] sm:w-[330px] md:w-[360px] bg-white rounded-[28px] border border-gray-100 shadow-[0_10px_25px_-5px_rgba(26,43,73,0.06)] hover:shadow-xl transition-all duration-300 hover:-translate-y-2 flex flex-col overflow-hidden group">
+                    <div class="relative h-48 sm:h-52 w-full overflow-hidden bg-teal-50">
+                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80"
+                            alt="Proyek IoT & Smart Device Sederhana"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy" />
+                        <span class="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-sm text-teal-600 font-black text-[11px] px-3.5 py-1 rounded-full shadow-sm">
+                            💡 IoT & Smart Device
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <span class="text-[11px] font-black uppercase tracking-wider text-gray-400 mb-1">Smart Hardware</span>
+                        <h3 class="text-lg sm:text-xl font-black text-brand-navy mb-2 group-hover:text-brand-orange transition-colors">
+                            Simulasi Rumah Pintar (IoT)
+                        </h3>
+                        <p class="text-xs sm:text-sm text-gray-500 font-medium leading-relaxed">
+                            Mempelajari konektivitas sensor lampu otomatis dan saklar pintar melalui perangkat mikrokontroler.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 10 -->
+                <div class="gallery-card snap-start flex-shrink-0 w-[290px] sm:w-[330px] md:w-[360px] bg-white rounded-[28px] border border-gray-100 shadow-[0_10px_25px_-5px_rgba(26,43,73,0.06)] hover:shadow-xl transition-all duration-300 hover:-translate-y-2 flex flex-col overflow-hidden group">
+                    <div class="relative h-48 sm:h-52 w-full overflow-hidden bg-yellow-50">
+                        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80"
+                            alt="Kelulusan Level & Sertifikat Internasional"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy" />
+                        <span class="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-sm text-yellow-600 font-black text-[11px] px-3.5 py-1 rounded-full shadow-sm">
+                            🏆 Sertifikasi Resmi
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <span class="text-[11px] font-black uppercase tracking-wider text-gray-400 mb-1">Apresiasi & Prestasi</span>
+                        <h3 class="text-lg sm:text-xl font-black text-brand-navy mb-2 group-hover:text-brand-orange transition-colors">
+                            Wisuda & Kelulusan Level
+                        </h3>
+                        <p class="text-xs sm:text-sm text-gray-500 font-medium leading-relaxed">
+                            Momen membanggakan penyerahan e-sertifikat kompetensi setelah menuntaskan seluruh proyek kurikulum.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Petunjuk Navigasi & Info -->
+            <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-400 font-bold px-1">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-brand-orange animate-pulse"></span>
+                    <span>10 Dokumentasi Aktivitas Pilihan Siswa Rakit AI</span>
+                </div>
+                <span class="text-gray-400 hidden sm:inline">Geser manual atau gunakan tombol navigasi di sudut kanan atas</span>
+            </div>
+        </div>
+    </section>
+
     <!-- ================= SECTION: EKSTRAKURIKULER SEKOLAH (School Partnership / Ekskul Coding & AI) ================= -->
     <section class="relative w-full py-20 md:py-28 bg-[#FCFDFE] overflow-hidden border-t border-gray-100/80"
         id="ekskul">
@@ -2310,6 +2585,80 @@
                         mobileEkskulIcon.classList.toggle('rotate-180', !isHidden);
                     }
                 });
+            }
+
+            // ==========================================
+            // LOGIKA GALERI CAROUSEL (Auto-slide & Manual)
+            // ==========================================
+            const galleryTrack = document.getElementById('gallery-track');
+            const galleryPrevBtn = document.getElementById('gallery-prev');
+            const galleryNextBtn = document.getElementById('gallery-next');
+
+            if (galleryTrack) {
+                let autoSlideInterval = null;
+                const getStep = () => {
+                    const card = galleryTrack.querySelector('.gallery-card');
+                    return card ? card.offsetWidth + 24 : 350;
+                };
+
+                const scrollNext = () => {
+                    const step = getStep();
+                    const maxScroll = galleryTrack.scrollWidth - galleryTrack.clientWidth;
+                    if (galleryTrack.scrollLeft >= maxScroll - 15) {
+                        galleryTrack.scrollTo({ left: 0, behavior: 'smooth' });
+                    } else {
+                        galleryTrack.scrollBy({ left: step, behavior: 'smooth' });
+                    }
+                };
+
+                const scrollPrev = () => {
+                    const step = getStep();
+                    if (galleryTrack.scrollLeft <= 15) {
+                        const maxScroll = galleryTrack.scrollWidth - galleryTrack.clientWidth;
+                        galleryTrack.scrollTo({ left: maxScroll, behavior: 'smooth' });
+                    } else {
+                        galleryTrack.scrollBy({ left: -step, behavior: 'smooth' });
+                    }
+                };
+
+                const startAutoSlide = () => {
+                    if (!autoSlideInterval) {
+                        autoSlideInterval = setInterval(scrollNext, 3200);
+                    }
+                };
+
+                const stopAutoSlide = () => {
+                    if (autoSlideInterval) {
+                        clearInterval(autoSlideInterval);
+                        autoSlideInterval = null;
+                    }
+                };
+
+                // Manual Navigation
+                if (galleryNextBtn) {
+                    galleryNextBtn.addEventListener('click', function() {
+                        stopAutoSlide();
+                        scrollNext();
+                        startAutoSlide();
+                    });
+                }
+
+                if (galleryPrevBtn) {
+                    galleryPrevBtn.addEventListener('click', function() {
+                        stopAutoSlide();
+                        scrollPrev();
+                        startAutoSlide();
+                    });
+                }
+
+                // Pause on hover & touch
+                galleryTrack.addEventListener('mouseenter', stopAutoSlide);
+                galleryTrack.addEventListener('mouseleave', startAutoSlide);
+                galleryTrack.addEventListener('touchstart', stopAutoSlide, { passive: true });
+                galleryTrack.addEventListener('touchend', startAutoSlide, { passive: true });
+
+                // Start auto-slide
+                startAutoSlide();
             }
 
         });
