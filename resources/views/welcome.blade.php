@@ -162,7 +162,44 @@
             <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-bold text-gray-600">
                 <a href="#programs" class="hover:text-brand-orange transition-colors">Program</a>
                 <a href="#pricing" class="hover:text-brand-orange transition-colors">Paket & Biaya</a>
-                <a href="#ekskul" class="hover:text-brand-orange transition-colors">Ekstrakurikuler</a>
+                
+                <!-- Menu Ekstrakurikuler dengan Dropdown -->
+                <div class="relative group">
+                    <a href="#ekskul"
+                        class="inline-flex items-center gap-1.5 py-2 hover:text-brand-orange transition-colors cursor-pointer">
+                        <span>Ekstrakurikuler</span>
+                        <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180"
+                            fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </a>
+
+                    <!-- Dropdown Content -->
+                    <div
+                        class="absolute left-0 top-full pt-2 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 transition-all duration-200 z-50">
+                        <div
+                            class="w-64 bg-white rounded-2xl border border-gray-100 shadow-[0_12px_32px_rgba(0,0,0,0.12)] p-2">
+                            <!-- Daftar Ekstrakurikuler (Ke Halaman Pendaftaran) -->
+                            <a href="{{ route('ekskul.daftar') }}"
+                                class="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold text-brand-navy hover:bg-orange-50 hover:text-brand-orange transition-colors group/item">
+                                <div class="flex flex-col">
+                                    <span class="text-brand-navy group-hover/item:text-brand-orange">Daftar Ekstrakurikuler</span>
+                                    <span class="text-[11px] font-normal text-gray-400">Pendaftaran sekolah & siswa</span>
+                                </div>
+                                <svg class="w-4 h-4 text-brand-orange flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                </svg>
+                            </a>
+                            <a href="#ekskul"
+                                class="flex items-center justify-between px-4 py-2.5 rounded-xl text-xs font-bold text-gray-500 hover:bg-gray-50 hover:text-brand-navy transition-colors">
+                                <span>Informasi Program Ekskul</span>
+                                <span class="text-gray-400">↓</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
                 <a href="#testimonials" class="hover:text-brand-orange transition-colors">Testimoni</a>
                 <a href="#faq" class="hover:text-brand-orange transition-colors">FAQ</a>
             </nav>
@@ -172,12 +209,60 @@
                     href="#trial">
                     Free Trial
                 </a>
-                <button class="md:hidden p-1 text-brand-navy" type="button">
-                    <svg class="w-6 h-6 stroke-current stroke-2" fill="none" viewbox="0 0 24 24">
+                <button id="mobile-menu-btn"
+                    class="md:hidden p-2 text-brand-navy hover:text-brand-orange transition-colors focus:outline-none"
+                    type="button" aria-label="Menu navigasi">
+                    <svg id="mobile-menu-open-icon" class="w-6 h-6 stroke-current stroke-2" fill="none"
+                        viewbox="0 0 24 24">
                         <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                    <svg id="mobile-menu-close-icon" class="w-6 h-6 stroke-current stroke-2 hidden" fill="none"
+                        viewbox="0 0 24 24">
+                        <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"></path>
                     </svg>
                 </button>
             </div>
+        </div>
+
+        <!-- Mobile Navigation Panel -->
+        <div id="mobile-menu-panel"
+            class="hidden md:hidden border-t border-gray-100 bg-white/98 backdrop-blur-md px-4 pt-3 pb-5 shadow-xl transition-all">
+            <nav class="flex flex-col gap-1 text-sm font-bold text-gray-700">
+                <a href="#programs"
+                    class="mobile-nav-link py-2.5 px-3 rounded-xl hover:bg-orange-50 hover:text-brand-orange transition-colors">Program</a>
+                <a href="#pricing"
+                    class="mobile-nav-link py-2.5 px-3 rounded-xl hover:bg-orange-50 hover:text-brand-orange transition-colors">Paket
+                    & Biaya</a>
+
+                <!-- Mobile Ekstrakurikuler Collapsible -->
+                <div class="rounded-xl overflow-hidden">
+                    <button type="button" id="mobile-ekskul-btn"
+                        class="w-full flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-orange-50 hover:text-brand-orange transition-colors text-left font-bold text-gray-700">
+                        <span>Ekstrakurikuler</span>
+                        <svg id="mobile-ekskul-icon" class="w-4 h-4 transition-transform duration-200" fill="none"
+                            stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div id="mobile-ekskul-submenu" class="pl-3 pr-1 py-1 space-y-1 bg-orange-50/60 rounded-xl mt-1">
+                        <a href="{{ route('ekskul.daftar') }}"
+                            class="mobile-nav-link flex items-center justify-between py-2 px-3 text-xs sm:text-sm font-bold text-brand-orange hover:bg-orange-100 rounded-lg transition-colors">
+                            <span>Daftar Ekstrakurikuler</span>
+                            <span class="text-[10px] font-black uppercase bg-brand-orange text-white px-2 py-0.5 rounded-full">Daftar</span>
+                        </a>
+                        <a href="#ekskul"
+                            class="mobile-nav-link flex items-center justify-between py-2 px-3 text-xs sm:text-sm font-bold text-gray-600 hover:text-brand-navy transition-colors">
+                            <span>Informasi Program Ekskul</span>
+                            <span class="text-gray-400">↓</span>
+                        </a>
+                    </div>
+                </div>
+
+                <a href="#testimonials"
+                    class="mobile-nav-link py-2.5 px-3 rounded-xl hover:bg-orange-50 hover:text-brand-orange transition-colors">Testimoni</a>
+                <a href="#faq"
+                    class="mobile-nav-link py-2.5 px-3 rounded-xl hover:bg-orange-50 hover:text-brand-orange transition-colors">FAQ</a>
+            </nav>
         </div>
     </header>
 
@@ -1196,6 +1281,281 @@
         </div>
     </section>
 
+    <!-- ================= SECTION: GALERI DOKUMENTASI & AKTIVITAS KELAS ================= -->
+    <section class="relative w-full py-20 md:py-28 bg-white overflow-hidden border-t border-gray-100" id="galeri">
+        <!-- Dekorasi Latar Belakang -->
+        <div class="absolute top-1/4 left-0 w-80 h-80 bg-orange-100/30 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+        <div class="absolute bottom-10 right-0 w-96 h-96 bg-blue-50/40 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- Header Section -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div class="max-w-2xl">
+                    <span class="text-[11px] sm:text-xs font-black uppercase tracking-widest text-brand-orange bg-orange-50 border border-orange-100 px-4 py-1.5 rounded-full inline-block mb-3">
+                        DOKUMENTASI & AKTIVITAS
+                    </span>
+                    <h2 class="text-3xl md:text-5xl font-black text-brand-navy leading-tight tracking-tight">
+                        Keseruan Belajar <span class="text-brand-orange">Coding & AI</span> di Kelas
+                    </h2>
+                    <p class="text-sm md:text-base text-gray-500 font-medium mt-3 leading-relaxed">
+                        Intip keceriaan dan antusiasme para siswa saat mengeksplorasi teknologi, merakit robotik, membuat game 3D, hingga memamerkan karya digital buatan mereka.
+                    </p>
+                </div>
+
+                <!-- Tombol Navigasi Manual Slider -->
+                <div class="flex items-center gap-3 self-start md:self-auto">
+                    <button type="button" id="gallery-prev" aria-label="Geser ke kiri"
+                        class="w-12 h-12 rounded-full border-2 border-gray-200 hover:border-brand-orange hover:bg-orange-50 hover:text-brand-orange text-brand-navy flex items-center justify-center transition-all active:scale-90 shadow-sm cursor-pointer">
+                        <svg class="w-5 h-5 stroke-current stroke-[2.5]" fill="none" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                        </svg>
+                    </button>
+                    <button type="button" id="gallery-next" aria-label="Geser ke kanan"
+                        class="w-12 h-12 rounded-full bg-brand-orange hover:bg-brand-orangeHover text-white flex items-center justify-center transition-all active:scale-90 shadow-md shadow-orange-500/30 cursor-pointer">
+                        <svg class="w-5 h-5 stroke-current stroke-[2.5]" fill="none" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Carousel Slider Track (10 Cards) -->
+            <div id="gallery-track"
+                class="flex gap-6 overflow-x-auto snap-x snap-mandatory hide-scrollbar pb-6 pt-2 -mx-4 px-4 sm:mx-0 sm:px-0 scroll-smooth">
+                
+                <!-- Card 1 -->
+                <div class="gallery-card snap-start flex-shrink-0 w-[290px] sm:w-[330px] md:w-[360px] bg-white rounded-[28px] border border-gray-100 shadow-[0_10px_25px_-5px_rgba(26,43,73,0.06)] hover:shadow-xl transition-all duration-300 hover:-translate-y-2 flex flex-col overflow-hidden group">
+                    <div class="relative h-48 sm:h-52 w-full overflow-hidden bg-blue-50">
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80"
+                            alt="Eksplorasi Coding & Logika Blok"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy" />
+                        <span class="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-sm text-[#2B7FFF] font-black text-[11px] px-3.5 py-1 rounded-full shadow-sm">
+                            💻 Coding Visual
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <span class="text-[11px] font-black uppercase tracking-wider text-gray-400 mb-1">Scratch & Blockly</span>
+                        <h3 class="text-lg sm:text-xl font-black text-brand-navy mb-2 group-hover:text-brand-orange transition-colors">
+                            Eksplorasi Coding & Logika Blok
+                        </h3>
+                        <p class="text-xs sm:text-sm text-gray-500 font-medium leading-relaxed">
+                            Siswa belajar menyusun blok kode visual dan animasi interaktif pertama mereka dengan penuh keceriaan.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="gallery-card snap-start flex-shrink-0 w-[290px] sm:w-[330px] md:w-[360px] bg-white rounded-[28px] border border-gray-100 shadow-[0_10px_25px_-5px_rgba(26,43,73,0.06)] hover:shadow-xl transition-all duration-300 hover:-translate-y-2 flex flex-col overflow-hidden group">
+                    <div class="relative h-48 sm:h-52 w-full overflow-hidden bg-orange-50">
+                        <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80"
+                            alt="Praktik Perakitan Robotik Cerdas"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy" />
+                        <span class="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-sm text-brand-orange font-black text-[11px] px-3.5 py-1 rounded-full shadow-sm">
+                            🤖 Robotik & Sensor
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <span class="text-[11px] font-black uppercase tracking-wider text-gray-400 mb-1">Hands-on STEM</span>
+                        <h3 class="text-lg sm:text-xl font-black text-brand-navy mb-2 group-hover:text-brand-orange transition-colors">
+                            Praktik Perakitan Robotik Cerdas
+                        </h3>
+                        <p class="text-xs sm:text-sm text-gray-500 font-medium leading-relaxed">
+                            Merakit mikrokontroler, menghubungkan sensor jarak, dan memprogram robot bergerak secara mandiri.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="gallery-card snap-start flex-shrink-0 w-[290px] sm:w-[330px] md:w-[360px] bg-white rounded-[28px] border border-gray-100 shadow-[0_10px_25px_-5px_rgba(26,43,73,0.06)] hover:shadow-xl transition-all duration-300 hover:-translate-y-2 flex flex-col overflow-hidden group">
+                    <div class="relative h-48 sm:h-52 w-full overflow-hidden bg-purple-50">
+                        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80"
+                            alt="Merancang Dunia Game 3D Roblox"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy" />
+                        <span class="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-sm text-[#8B5CF6] font-black text-[11px] px-3.5 py-1 rounded-full shadow-sm">
+                            🎮 Game Development
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <span class="text-[11px] font-black uppercase tracking-wider text-gray-400 mb-1">Roblox Studio & 3D</span>
+                        <h3 class="text-lg sm:text-xl font-black text-brand-navy mb-2 group-hover:text-brand-orange transition-colors">
+                            Merancang Dunia Game 3D
+                        </h3>
+                        <p class="text-xs sm:text-sm text-gray-500 font-medium leading-relaxed">
+                            Mengubah hobi main game menjadi pencipta game dengan mendesain rintangan 3D dan skrip logika interaktif.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="gallery-card snap-start flex-shrink-0 w-[290px] sm:w-[330px] md:w-[360px] bg-white rounded-[28px] border border-gray-100 shadow-[0_10px_25px_-5px_rgba(26,43,73,0.06)] hover:shadow-xl transition-all duration-300 hover:-translate-y-2 flex flex-col overflow-hidden group">
+                    <div class="relative h-48 sm:h-52 w-full overflow-hidden bg-emerald-50">
+                        <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80"
+                            alt="Eksplorasi & Prompting AI Kreatif"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy" />
+                        <span class="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-sm text-brand-green font-black text-[11px] px-3.5 py-1 rounded-full shadow-sm">
+                            ✨ Artificial Intelligence
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <span class="text-[11px] font-black uppercase tracking-wider text-gray-400 mb-1">Machine Learning for Kids</span>
+                        <h3 class="text-lg sm:text-xl font-black text-brand-navy mb-2 group-hover:text-brand-orange transition-colors">
+                            Eksplorasi AI & Deteksi Cerdas
+                        </h3>
+                        <p class="text-xs sm:text-sm text-gray-500 font-medium leading-relaxed">
+                            Memahami logika kecerdasan buatan melalui eksperimen pengenalan gambar, suara, dan prompting kreatif.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="gallery-card snap-start flex-shrink-0 w-[290px] sm:w-[330px] md:w-[360px] bg-white rounded-[28px] border border-gray-100 shadow-[0_10px_25px_-5px_rgba(26,43,73,0.06)] hover:shadow-xl transition-all duration-300 hover:-translate-y-2 flex flex-col overflow-hidden group">
+                    <div class="relative h-48 sm:h-52 w-full overflow-hidden bg-amber-50">
+                        <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80"
+                            alt="Showcase Day & Presentasi Proyek"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy" />
+                        <span class="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-sm text-amber-600 font-black text-[11px] px-3.5 py-1 rounded-full shadow-sm">
+                            🎤 Presentasi Karya
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <span class="text-[11px] font-black uppercase tracking-wider text-gray-400 mb-1">Public Speaking</span>
+                        <h3 class="text-lg sm:text-xl font-black text-brand-navy mb-2 group-hover:text-brand-orange transition-colors">
+                            Showcase Day & Presentasi Karya
+                        </h3>
+                        <p class="text-xs sm:text-sm text-gray-500 font-medium leading-relaxed">
+                            Membangun kepercayaan diri anak saat mempresentasikan ide dan hasil proyek game mereka di depan kelas.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="gallery-card snap-start flex-shrink-0 w-[290px] sm:w-[330px] md:w-[360px] bg-white rounded-[28px] border border-gray-100 shadow-[0_10px_25px_-5px_rgba(26,43,73,0.06)] hover:shadow-xl transition-all duration-300 hover:-translate-y-2 flex flex-col overflow-hidden group">
+                    <div class="relative h-48 sm:h-52 w-full overflow-hidden bg-blue-50">
+                        <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80"
+                            alt="Coding Teks Python untuk Remaja"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy" />
+                        <span class="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-sm text-blue-600 font-black text-[11px] px-3.5 py-1 rounded-full shadow-sm">
+                            🐍 Python Programming
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <span class="text-[11px] font-black uppercase tracking-wider text-gray-400 mb-1">Text-based Coding</span>
+                        <h3 class="text-lg sm:text-xl font-black text-brand-navy mb-2 group-hover:text-brand-orange transition-colors">
+                            Pemrograman Python Remaja
+                        </h3>
+                        <p class="text-xs sm:text-sm text-gray-500 font-medium leading-relaxed">
+                            Transisi bertahap ke sintaks kode industri profesional untuk memecahkan masalah komputasi dan otomasi.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 7 -->
+                <div class="gallery-card snap-start flex-shrink-0 w-[290px] sm:w-[330px] md:w-[360px] bg-white rounded-[28px] border border-gray-100 shadow-[0_10px_25px_-5px_rgba(26,43,73,0.06)] hover:shadow-xl transition-all duration-300 hover:-translate-y-2 flex flex-col overflow-hidden group">
+                    <div class="relative h-48 sm:h-52 w-full overflow-hidden bg-cyan-50">
+                        <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80"
+                            alt="Kreativitas Web Design (HTML & CSS)"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy" />
+                        <span class="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-sm text-cyan-700 font-black text-[11px] px-3.5 py-1 rounded-full shadow-sm">
+                            🌐 Web Design
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <span class="text-[11px] font-black uppercase tracking-wider text-gray-400 mb-1">HTML, CSS & Portofolio</span>
+                        <h3 class="text-lg sm:text-xl font-black text-brand-navy mb-2 group-hover:text-brand-orange transition-colors">
+                            Merancang Website Pribadi
+                        </h3>
+                        <p class="text-xs sm:text-sm text-gray-500 font-medium leading-relaxed">
+                            Mendesain tata letak visual website interaktif yang responsif untuk memajang karya dan biodata siswa.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 8 -->
+                <div class="gallery-card snap-start flex-shrink-0 w-[290px] sm:w-[330px] md:w-[360px] bg-white rounded-[28px] border border-gray-100 shadow-[0_10px_25px_-5px_rgba(26,43,73,0.06)] hover:shadow-xl transition-all duration-300 hover:-translate-y-2 flex flex-col overflow-hidden group">
+                    <div class="relative h-48 sm:h-52 w-full overflow-hidden bg-rose-50">
+                        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80"
+                            alt="Problem Solving & Kolaborasi Tim"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy" />
+                        <span class="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-sm text-rose-600 font-black text-[11px] px-3.5 py-1 rounded-full shadow-sm">
+                            👥 Kolaborasi Tim
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <span class="text-[11px] font-black uppercase tracking-wider text-gray-400 mb-1">Problem Solving</span>
+                        <h3 class="text-lg sm:text-xl font-black text-brand-navy mb-2 group-hover:text-brand-orange transition-colors">
+                            Kerja Sama & Memecahkan Bug
+                        </h3>
+                        <p class="text-xs sm:text-sm text-gray-500 font-medium leading-relaxed">
+                            Membiasakan anak berdiskusi, saling memberi masukan, dan pantang menyerah saat menemukan kendala error.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 9 -->
+                <div class="gallery-card snap-start flex-shrink-0 w-[290px] sm:w-[330px] md:w-[360px] bg-white rounded-[28px] border border-gray-100 shadow-[0_10px_25px_-5px_rgba(26,43,73,0.06)] hover:shadow-xl transition-all duration-300 hover:-translate-y-2 flex flex-col overflow-hidden group">
+                    <div class="relative h-48 sm:h-52 w-full overflow-hidden bg-teal-50">
+                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80"
+                            alt="Proyek IoT & Smart Device Sederhana"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy" />
+                        <span class="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-sm text-teal-600 font-black text-[11px] px-3.5 py-1 rounded-full shadow-sm">
+                            💡 IoT & Smart Device
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <span class="text-[11px] font-black uppercase tracking-wider text-gray-400 mb-1">Smart Hardware</span>
+                        <h3 class="text-lg sm:text-xl font-black text-brand-navy mb-2 group-hover:text-brand-orange transition-colors">
+                            Simulasi Rumah Pintar (IoT)
+                        </h3>
+                        <p class="text-xs sm:text-sm text-gray-500 font-medium leading-relaxed">
+                            Mempelajari konektivitas sensor lampu otomatis dan saklar pintar melalui perangkat mikrokontroler.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 10 -->
+                <div class="gallery-card snap-start flex-shrink-0 w-[290px] sm:w-[330px] md:w-[360px] bg-white rounded-[28px] border border-gray-100 shadow-[0_10px_25px_-5px_rgba(26,43,73,0.06)] hover:shadow-xl transition-all duration-300 hover:-translate-y-2 flex flex-col overflow-hidden group">
+                    <div class="relative h-48 sm:h-52 w-full overflow-hidden bg-yellow-50">
+                        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80"
+                            alt="Kelulusan Level & Sertifikat Internasional"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy" />
+                        <span class="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-sm text-yellow-600 font-black text-[11px] px-3.5 py-1 rounded-full shadow-sm">
+                            🏆 Sertifikasi Resmi
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <span class="text-[11px] font-black uppercase tracking-wider text-gray-400 mb-1">Apresiasi & Prestasi</span>
+                        <h3 class="text-lg sm:text-xl font-black text-brand-navy mb-2 group-hover:text-brand-orange transition-colors">
+                            Wisuda & Kelulusan Level
+                        </h3>
+                        <p class="text-xs sm:text-sm text-gray-500 font-medium leading-relaxed">
+                            Momen membanggakan penyerahan e-sertifikat kompetensi setelah menuntaskan seluruh proyek kurikulum.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Petunjuk Navigasi & Info -->
+            <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-400 font-bold px-1">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-brand-orange animate-pulse"></span>
+                    <span>10 Dokumentasi Aktivitas Pilihan Siswa Rakit AI</span>
+                </div>
+                <span class="text-gray-400 hidden sm:inline">Geser manual atau gunakan tombol navigasi di sudut kanan atas</span>
+            </div>
+        </div>
+    </section>
+
     <!-- ================= SECTION: EKSTRAKURIKULER SEKOLAH (School Partnership / Ekskul Coding & AI) ================= -->
     <section class="relative w-full py-20 md:py-28 bg-[#FCFDFE] overflow-hidden border-t border-gray-100/80"
         id="ekskul">
@@ -1483,15 +1843,22 @@
                     </div>
                 </div>
 
-                <a href="https://wa.me/?text=Halo%20Tim%20Kemitraan%20Rakit%20AI,%20kami%20tertarik%20membuka%20ekskul%20coding%20%26%20AI%20di%20sekolah%20kami.%20Boleh%20minta%20informasi%20proposalnya?"
-                    target="_blank"
-                    class="flex-shrink-0 inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20ba59] text-white text-xs sm:text-sm font-extrabold px-6 sm:px-7 py-3.5 rounded-full shadow-lg shadow-green-500/25 active:scale-95 transition-all whitespace-nowrap">
-                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                        <path
-                            d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.842-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
-                    </svg>
-                    <span>Hubungi Tim Kemitraan via WhatsApp</span>
-                </a>
+                <div class="flex flex-col sm:flex-row gap-3 flex-shrink-0">
+                    <a href="{{ route('ekskul.daftar') }}"
+                        class="inline-flex items-center justify-center gap-2 bg-brand-orange hover:bg-brand-orangeHover text-white text-xs sm:text-sm font-extrabold px-6 py-3.5 rounded-full shadow-lg shadow-orange-500/25 active:scale-95 transition-all whitespace-nowrap">
+                        <span>Form Pendaftaran Ekskul</span>
+                        <span>→</span>
+                    </a>
+                    <a href="https://wa.me/?text=Halo%20Tim%20Kemitraan%20Rakit%20AI,%20kami%20tertarik%20membuka%20ekskul%20coding%20%26%20AI%20di%20sekolah%20kami.%20Boleh%20minta%20informasi%20proposalnya?"
+                        target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba59] text-white text-xs sm:text-sm font-extrabold px-5 py-3.5 rounded-full shadow-lg shadow-green-500/25 active:scale-95 transition-all whitespace-nowrap">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                            <path
+                                d="M12.031 2C6.495 2 2 6.495 2 12.031a9.98 9.98 0 0 0 1.554 5.342L2 22l4.78-1.517a9.99 9.99 0 0 0 5.251 1.488c5.536 0 10.031-4.495 10.031-10.031S17.567 2 12.031 2zm0 18.232a8.21 8.21 0 0 1-4.223-1.163l-.303-.18-3.136.996.999-3.058-.198-.315a8.2 8.2 0 1 1 6.861 3.72zm4.55-6.177c-.25-.125-1.477-.729-1.706-.813-.229-.083-.396-.125-.563.125-.167.25-.646.813-.792.98-.146.166-.292.187-.542.062s-1.054-.388-2.008-1.238c-.742-.662-1.243-1.48-1.389-1.73-.146-.25-.016-.385.109-.51.112-.112.25-.292.375-.438s.167-.25.25-.417a.52.52 0 0 0-.021-.5c-.062-.125-.562-1.354-.77-1.854-.203-.487-.41-.421-.563-.429l-.479-.008c-.167 0-.438.062-.667.312s-.875.854-.875 2.083c0 1.229.896 2.417 1.021 2.583.125.167 1.763 2.693 4.271 3.777.597.258 1.064.412 1.428.528.6.191 1.146.164 1.578.099.481-.072 1.477-.604 1.685-1.188.208-.583.208-1.083.146-1.188-.063-.104-.229-.167-.479-.292z" />
+                        </svg>
+                        <span>WhatsApp</span>
+                    </a>
+                </div>
             </div>
 
         </div>
@@ -2013,8 +2380,8 @@
                     <a href="#programs" class="text-white/80 hover:text-brand-yellow transition-colors">Program</a>
                     <a href="#pricing" class="text-white/80 hover:text-brand-yellow transition-colors">Paket &
                         Biaya</a>
-                    <a href="#ekskul"
-                        class="text-white/80 hover:text-brand-yellow transition-colors">Ekstrakurikuler</a>
+                    <a href="{{ route('ekskul.daftar') }}"
+                        class="text-white/80 hover:text-brand-yellow transition-colors">Daftar Ekstrakurikuler</a>
                     <a href="#testimonials"
                         class="text-white/80 hover:text-brand-yellow transition-colors">Testimoni</a>
                     <a href="#faq" class="text-white/80 hover:text-brand-yellow transition-colors">FAQ</a>
@@ -2042,167 +2409,258 @@
     </footer>
 
     <!-- ================= FLOATING WHATSAPP ================= -->
-    <div class="fixed bottom-6 right-6 z-50">
-        <a aria-label="Chat WhatsApp"
-            class="flex items-center justify-center w-14 h-14 bg-[#25D366] hover:bg-[#20ba59] text-white rounded-full shadow-lg shadow-green-500/40 transition-transform active:scale-90"
-            href="https://wa.me/" target="_blank">
-            <svg class="w-7 h-7 fill-current" viewbox="0 0 24 24">
-                <path
-                    d="M12.031 2C6.495 2 2 6.495 2 12.031a9.98 9.98 0 0 0 1.554 5.342L2 22l4.78-1.517a9.99 9.99 0 0 0 5.251 1.488c5.536 0 10.031-4.495 10.031-10.031S17.567 2 12.031 2zm0 18.232a8.21 8.21 0 0 1-4.223-1.163l-.303-.18-3.136.996.999-3.058-.198-.315a8.2 8.2 0 1 1 6.861 3.72zm4.55-6.177c-.25-.125-1.477-.729-1.706-.813-.229-.083-.396-.125-.563.125-.167.25-.646.813-.792.98-.146.166-.292.187-.542.062s-1.054-.388-2.008-1.238c-.742-.662-1.243-1.48-1.389-1.73-.146-.25-.016-.385.109-.51.112-.112.25-.292.375-.438s.167-.25.25-.417a.52.52 0 0 0-.021-.5c-.062-.125-.562-1.354-.77-1.854-.203-.487-.41-.421-.563-.429l-.479-.008c-.167 0-.438.062-.667.312s-.875.854-.875 2.083c0 1.229.896 2.417 1.021 2.583.125.167 1.763 2.693 4.271 3.777.597.258 1.064.412 1.428.528.6.191 1.146.164 1.578.099.481-.072 1.477-.604 1.685-1.188.208-.583.208-1.083.146-1.188-.063-.104-.229-.167-.479-.292z">
-                </path>
-            </svg>
-            <span class="absolute top-0 right-0 w-3.5 h-3.5 bg-red-500 border-2 border-white rounded-full"></span>
-        </a>
-    </div>
+    <a href="https://wa.me/?text=Halo%20Rakit%20AI,%20saya%20ingin%20minta%20demo%20belajar" target="_blank"
+        rel="noopener noreferrer" aria-label="Minta Demo Belajar via WhatsApp"
+        class="fixed bottom-6 right-4 sm:right-6 z-50 inline-flex items-center gap-2.5 bg-[#25D366] hover:bg-[#20ba59] text-white font-semibold text-sm sm:text-base pl-4 pr-5 py-3 sm:py-3.5 rounded-full shadow-[0_8px_25px_rgba(37,211,102,0.38)] hover:shadow-[0_12px_28px_rgba(37,211,102,0.5)] hover:-translate-y-0.5 active:scale-95 transition-all duration-200 group">
+        <svg class="w-6 h-6 fill-current flex-shrink-0 group-hover:scale-110 transition-transform duration-200"
+            viewBox="0 0 24 24">
+            <path
+                d="M12.031 2C6.495 2 2 6.495 2 12.031a9.98 9.98 0 0 0 1.554 5.342L2 22l4.78-1.517a9.99 9.99 0 0 0 5.251 1.488c5.536 0 10.031-4.495 10.031-10.031S17.567 2 12.031 2zm0 18.232a8.21 8.21 0 0 1-4.223-1.163l-.303-.18-3.136.996.999-3.058-.198-.315a8.2 8.2 0 1 1 6.861 3.72zm4.55-6.177c-.25-.125-1.477-.729-1.706-.813-.229-.083-.396-.125-.563.125-.167.25-.646.813-.792.98-.146.166-.292.187-.542.062s-1.054-.388-2.008-1.238c-.742-.662-1.243-1.48-1.389-1.73-.146-.25-.016-.385.109-.51.112-.112.25-.292.375-.438s.167-.25.25-.417a.52.52 0 0 0-.021-.5c-.062-.125-.562-1.354-.77-1.854-.203-.487-.41-.421-.563-.429l-.479-.008c-.167 0-.438.062-.667.312s-.875.854-.875 2.083c0 1.229.896 2.417 1.021 2.583.125.167 1.763 2.693 4.271 3.777.597.258 1.064.412 1.428.528.6.191 1.146.164 1.578.099.481-.072 1.477-.604 1.685-1.188.208-.583.208-1.083.146-1.188-.063-.104-.229-.167-.479-.292z" />
+        </svg>
+        <span>Minta Demo Belajar</span>
+    </a>
 
-    <!-- ================= JAVASCRIPT INTERACTIONS ================= -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {
 
-            // Skill tabs (section 4)
+            // ==========================================
+            // 1. LOGIKA SKILL TABS (Halaman Skill Masa Depan)
+            // ==========================================
             const skillTabs = document.querySelectorAll('.skill-tab');
             const skillPanels = document.querySelectorAll('.skill-panel');
-            skillTabs.forEach((tab, i) => {
-                tab.addEventListener('click', () => {
-                    skillTabs.forEach((t, j) => {
-                        t.classList.toggle('is-active', i === j);
-                        skillPanels[j].classList.toggle('hidden', i !== j);
-                    });
-                });
-            });
 
-            // FAQ Accordion Interaction
-            const faqButtons = document.querySelectorAll('.faq-btn');
-            faqButtons.forEach(btn => {
-                btn.addEventListener('click', function() {
-                    const content = this.nextElementSibling;
-                    const svgIcon = this.querySelector('.faq-icon svg');
-                    const isOpen = !content.classList.contains('hidden');
+            skillTabs.forEach((tab, index) => {
+                tab.addEventListener('click', function() {
+                    // Hapus class 'is-active' dari semua tab
+                    skillTabs.forEach(t => t.classList.remove('is-active'));
+                    // Tambahkan class 'is-active' ke tab yang diklik
+                    this.classList.add('is-active');
 
-                    // Tutup item FAQ lainnya (opsional untuk pengalaman accordion yang bersih)
-                    document.querySelectorAll('.faq-content').forEach(c => c.classList.add(
-                        'hidden'));
-                    document.querySelectorAll('.faq-icon svg').forEach(svg => {
-                        svg.style.transform = 'rotate(0deg)';
+                    // Sembunyikan semua panel
+                    skillPanels.forEach(panel => {
+                        panel.classList.add('hidden');
+                        panel.style.display = 'none'; // Paksa sembunyikan
                     });
 
-                    // Toggle item yang sedang diklik
-                    if (!isOpen) {
-                        content.classList.remove('hidden');
-                        if (svgIcon) svgIcon.style.transform = 'rotate(180deg)';
+                    // Tampilkan panel yang sesuai dengan urutan tab
+                    if (skillPanels[index]) {
+                        skillPanels[index].classList.remove('hidden');
+                        skillPanels[index].style.display = 'block'; // Paksa tampilkan
                     }
                 });
             });
 
-            // Pricing Billing Switcher Interaction
+
+            // ==========================================
+            // 2. LOGIKA FAQ ACCORDION (Halaman FAQ)
+            // ==========================================
+            const faqBtns = document.querySelectorAll('.faq-btn');
+
+            faqBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const content = this.nextElementSibling;
+                    const icon = this.querySelector('.faq-icon svg');
+                    const isOpen = content.style.display === 'block';
+
+                    // Tutup semua FAQ terlebih dahulu (opsional, biar rapi)
+                    document.querySelectorAll('.faq-content').forEach(c => {
+                        c.style.display = 'none';
+                        c.classList.add('hidden');
+                    });
+                    document.querySelectorAll('.faq-icon svg').forEach(i => {
+                        i.style.transform = 'rotate(0deg)';
+                    });
+
+                    // Jika yang diklik tadi belum terbuka, buka sekarang
+                    if (!isOpen) {
+                        content.style.display = 'block';
+                        content.classList.remove('hidden');
+                        if (icon) icon.style.transform = 'rotate(180deg)';
+                    }
+                });
+            });
+
+
+            // ==========================================
+            // 3. LOGIKA CAROUSEL (Portofolio & Testimoni)
+            // ==========================================
+            document.addEventListener('click', function(e) {
+                const nav = e.target.closest(
+                    '[data-portfolio-prev],[data-portfolio-next],[data-testi-prev],[data-testi-next]');
+                if (nav) {
+                    const isPortfolio = nav.hasAttribute('data-portfolio-prev') || nav.hasAttribute(
+                        'data-portfolio-next');
+                    const track = document.getElementById(isPortfolio ? 'portfolio-track' : 'testi-track');
+                    if (!track) return;
+
+                    const card = track.querySelector(isPortfolio ? 'article' : '.testi-card');
+                    const step = card ? card.offsetWidth + 24 : 300;
+                    const dir = (nav.hasAttribute('data-portfolio-next') || nav.hasAttribute(
+                        'data-testi-next')) ? 1 : -1;
+
+                    track.scrollBy({
+                        left: dir * step,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+
+
+            // ==========================================
+            // 4. LOGIKA PRICING SWITCHER (Bulanan vs Term)
+            // ==========================================
             const btnMonthly = document.getElementById('billing-monthly-btn');
             const btnTerm = document.getElementById('billing-term-btn');
-            const elJuniorPrice = document.querySelector('.pricing-junior');
-            const elAiPrice = document.querySelector('.pricing-ai');
-            const elTeenPrice = document.querySelector('.pricing-teen');
-            const elPeriods = document.querySelectorAll('.pricing-period');
-            const elJuniorNote = document.querySelector('.pricing-junior-note');
-            const elAiNote = document.querySelector('.pricing-ai-note');
-            const elTeenNote = document.querySelector('.pricing-teen-note');
+            const q = (selector) => document.querySelector(selector);
+            const periods = document.querySelectorAll('.pricing-period');
+
+            function setActiveBtn(activeBtn, inactiveBtn) {
+                activeBtn.classList.add('bg-white', 'text-brand-navy', 'shadow-sm');
+                activeBtn.classList.remove('text-gray-500');
+                inactiveBtn.classList.remove('bg-white', 'text-brand-navy', 'shadow-sm');
+                inactiveBtn.classList.add('text-gray-500');
+            }
 
             if (btnMonthly && btnTerm) {
                 btnMonthly.addEventListener('click', function() {
-                    // Update tampilan tombol
-                    btnMonthly.classList.add('bg-white', 'text-brand-navy', 'shadow-sm');
-                    btnMonthly.classList.remove('text-gray-500');
-                    btnTerm.classList.remove('bg-white', 'text-brand-navy', 'shadow-sm');
-                    btnTerm.classList.add('text-gray-500');
-
-                    // Update harga bulanan
-                    if (elJuniorPrice) elJuniorPrice.textContent = '349.000';
-                    if (elAiPrice) elAiPrice.textContent = '499.000';
-                    if (elTeenPrice) elTeenPrice.textContent = '699.000';
-
-                    elPeriods.forEach(p => p.textContent = '/bulan');
-
-                    if (elJuniorNote) elJuniorNote.textContent = 'Biaya investasi reguler bulanan (4 sesi)';
-                    if (elAiNote) elAiNote.textContent = 'Pilihan favorit 65% orang tua siswa Rakit AI';
-                    if (elTeenNote) elTeenNote.textContent =
+                    setActiveBtn(btnMonthly, btnTerm);
+                    q('.pricing-junior').textContent = '349.000';
+                    q('.pricing-ai').textContent = '499.000';
+                    q('.pricing-teen').textContent = '699.000';
+                    periods.forEach(p => p.textContent = '/bulan');
+                    q('.pricing-junior-note').textContent = 'Biaya investasi reguler bulanan (4 sesi)';
+                    q('.pricing-ai-note').textContent = 'Pilihan favorit 65% orang tua siswa Rakit AI';
+                    q('.pricing-teen-note').textContent =
                         'Persiapan portofolio & karir masa depan (4 sesi)';
                 });
 
                 btnTerm.addEventListener('click', function() {
-                    // Update tampilan tombol
-                    btnTerm.classList.add('bg-white', 'text-brand-navy', 'shadow-sm');
-                    btnTerm.classList.remove('text-gray-500');
-                    btnMonthly.classList.remove('bg-white', 'text-brand-navy', 'shadow-sm');
-                    btnMonthly.classList.add('text-gray-500');
-
-                    // Update harga term (3 bulan - diskon 15%)
-                    if (elJuniorPrice) elJuniorPrice.textContent = '890.000';
-                    if (elAiPrice) elAiPrice.textContent = '1.270.000';
-                    if (elTeenPrice) elTeenPrice.textContent = '1.780.000';
-
-                    elPeriods.forEach(p => p.textContent = '/term (3 bln)');
-
-                    if (elJuniorNote) elJuniorNote.textContent = '🎉 Hemat Rp 157.000 (12 sesi penuh)';
-                    if (elAiNote) elAiNote.textContent = '🎉 Hemat Rp 227.000 + Bonus Merchandise';
-                    if (elTeenNote) elTeenNote.textContent =
-                        '🎉 Hemat Rp 317.000 + Sesi Konsultasi Eksklusif';
+                    setActiveBtn(btnTerm, btnMonthly);
+                    q('.pricing-junior').textContent = '890.000';
+                    q('.pricing-ai').textContent = '1.270.000';
+                    q('.pricing-teen').textContent = '1.780.000';
+                    periods.forEach(p => p.textContent = '/term (3 bln)');
+                    q('.pricing-junior-note').textContent = '🎉 Hemat Rp 157.000 (12 sesi penuh)';
+                    q('.pricing-ai-note').textContent = '🎉 Hemat Rp 227.000 + Bonus Merchandise';
+                    q('.pricing-teen-note').textContent = '🎉 Hemat Rp 317.000 + Sesi Konsultasi Eksklusif';
                 });
             }
-        });
-    </script>
 
-    <script>
-        (function() {
-            function initSkillTabs() {
-                var tabs = document.querySelectorAll('.skill-tab');
-                var panels = document.querySelectorAll('.skill-panel');
-                if (!tabs.length || tabs.length !== panels.length) return;
+            // ==========================================
+            // MOBILE NAVIGATION & EKSKUL ACCORDION
+            // ==========================================
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenuPanel = document.getElementById('mobile-menu-panel');
+            const mobileOpenIcon = document.getElementById('mobile-menu-open-icon');
+            const mobileCloseIcon = document.getElementById('mobile-menu-close-icon');
+            const mobileEkskulBtn = document.getElementById('mobile-ekskul-btn');
+            const mobileEkskulSubmenu = document.getElementById('mobile-ekskul-submenu');
+            const mobileEkskulIcon = document.getElementById('mobile-ekskul-icon');
 
-                tabs.forEach(function(tab, i) {
-                    tab.addEventListener('click', function() {
-                        tabs.forEach(function(t, j) {
-                            t.classList.toggle('is-active', i === j);
-                            panels[j].classList.toggle('hidden', i !== j);
-                        });
+            if (mobileMenuBtn && mobileMenuPanel) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    const isHidden = mobileMenuPanel.classList.toggle('hidden');
+                    if (mobileOpenIcon && mobileCloseIcon) {
+                        mobileOpenIcon.classList.toggle('hidden', !isHidden);
+                        mobileCloseIcon.classList.toggle('hidden', isHidden);
+                    }
+                });
+
+                // Close mobile menu on clicking any navigation link
+                mobileMenuPanel.querySelectorAll('.mobile-nav-link').forEach(link => {
+                    link.addEventListener('click', function() {
+                        mobileMenuPanel.classList.add('hidden');
+                        if (mobileOpenIcon && mobileCloseIcon) {
+                            mobileOpenIcon.classList.remove('hidden');
+                            mobileCloseIcon.classList.add('hidden');
+                        }
                     });
                 });
             }
 
-            if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', initSkillTabs);
-            } else {
-                initSkillTabs();
+            if (mobileEkskulBtn && mobileEkskulSubmenu) {
+                mobileEkskulBtn.addEventListener('click', function() {
+                    const isHidden = mobileEkskulSubmenu.classList.toggle('hidden');
+                    if (mobileEkskulIcon) {
+                        mobileEkskulIcon.classList.toggle('rotate-180', !isHidden);
+                    }
+                });
             }
-        })();
-    </script>
 
-    <script>
-        document.addEventListener('click', function(e) {
-            var btn = e.target.closest ? e.target.closest('[data-portfolio-prev],[data-portfolio-next]') : null;
-            if (!btn) return;
-            var track = document.getElementById('portfolio-track');
-            if (!track) return;
-            var card = track.querySelector('article');
-            var step = card ? card.offsetWidth + 24 : 300;
-            var dir = btn.hasAttribute('data-portfolio-next') ? 1 : -1;
-            track.scrollBy({
-                left: dir * step,
-                behavior: 'smooth'
-            });
-        });
-    </script>
+            // ==========================================
+            // LOGIKA GALERI CAROUSEL (Auto-slide & Manual)
+            // ==========================================
+            const galleryTrack = document.getElementById('gallery-track');
+            const galleryPrevBtn = document.getElementById('gallery-prev');
+            const galleryNextBtn = document.getElementById('gallery-next');
 
-    <script>
-        document.addEventListener('click', function(e) {
-            var btn = e.target.closest ? e.target.closest('[data-testi-prev],[data-testi-next]') : null;
-            if (!btn) return;
-            var track = document.getElementById('testi-track');
-            if (!track) return;
-            var card = track.querySelector('.testi-card');
-            var step = card ? card.offsetWidth + 24 : 300;
-            var dir = btn.hasAttribute('data-testi-next') ? 1 : -1;
-            track.scrollBy({
-                left: dir * step,
-                behavior: 'smooth'
-            });
+            if (galleryTrack) {
+                let autoSlideInterval = null;
+                const getStep = () => {
+                    const card = galleryTrack.querySelector('.gallery-card');
+                    return card ? card.offsetWidth + 24 : 350;
+                };
+
+                const scrollNext = () => {
+                    const step = getStep();
+                    const maxScroll = galleryTrack.scrollWidth - galleryTrack.clientWidth;
+                    if (galleryTrack.scrollLeft >= maxScroll - 15) {
+                        galleryTrack.scrollTo({ left: 0, behavior: 'smooth' });
+                    } else {
+                        galleryTrack.scrollBy({ left: step, behavior: 'smooth' });
+                    }
+                };
+
+                const scrollPrev = () => {
+                    const step = getStep();
+                    if (galleryTrack.scrollLeft <= 15) {
+                        const maxScroll = galleryTrack.scrollWidth - galleryTrack.clientWidth;
+                        galleryTrack.scrollTo({ left: maxScroll, behavior: 'smooth' });
+                    } else {
+                        galleryTrack.scrollBy({ left: -step, behavior: 'smooth' });
+                    }
+                };
+
+                const startAutoSlide = () => {
+                    if (!autoSlideInterval) {
+                        autoSlideInterval = setInterval(scrollNext, 3200);
+                    }
+                };
+
+                const stopAutoSlide = () => {
+                    if (autoSlideInterval) {
+                        clearInterval(autoSlideInterval);
+                        autoSlideInterval = null;
+                    }
+                };
+
+                // Manual Navigation
+                if (galleryNextBtn) {
+                    galleryNextBtn.addEventListener('click', function() {
+                        stopAutoSlide();
+                        scrollNext();
+                        startAutoSlide();
+                    });
+                }
+
+                if (galleryPrevBtn) {
+                    galleryPrevBtn.addEventListener('click', function() {
+                        stopAutoSlide();
+                        scrollPrev();
+                        startAutoSlide();
+                    });
+                }
+
+                // Pause on hover & touch
+                galleryTrack.addEventListener('mouseenter', stopAutoSlide);
+                galleryTrack.addEventListener('mouseleave', startAutoSlide);
+                galleryTrack.addEventListener('touchstart', stopAutoSlide, { passive: true });
+                galleryTrack.addEventListener('touchend', startAutoSlide, { passive: true });
+
+                // Start auto-slide
+                startAutoSlide();
+            }
+
         });
     </script>
 
